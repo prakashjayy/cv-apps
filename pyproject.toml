@@ -1,0 +1,25 @@
+[project]
+name = "cv-apps"
+version = "0.1.0"
+description = "non deep learning based cv applications"
+requires-python = ">=3.12"
+dependencies = [
+  "ipykernel>=7.2.0",
+  "matplotlib>=3.10.9",
+  "numpy>=2.4.4",
+  "torch",
+  "torchvision",
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux'" },
+]
+torchvision = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
